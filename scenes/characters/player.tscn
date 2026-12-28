@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dmdjbhefqnwnn"]
+
+[ext_resource type="Script" uid="uid://c7p2uix5e17q7" path="res://scripts/characters/Player.cs" id="1_rp718"]
+[ext_resource type="Script" uid="uid://bv4575wqmx360" path="res://scripts/Health/HealthComponent.cs" id="2_yewv4"]
+[ext_resource type="Script" uid="uid://ddeg80j3vmkdp" path="res://resources/Health/HealthData.cs" id="3_76oj4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yewv4"]
+albedo_color = Color(0.89277965, 0.05017014, 5.7756904e-07, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wocps"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_76oj4"]
+albedo_color = Color(0, 0, 0.85882354, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_76oj4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rp718"]
+
+[sub_resource type="Resource" id="Resource_dyp2m"]
+script = ExtResource("3_76oj4")
+metadata/_custom_type_script = "uid://ddeg80j3vmkdp"
+
+[node name="Player" type="CharacterBody3D" unique_id=846477723]
+physics_interpolation_mode = 1
+script = ExtResource("1_rp718")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1313466544]
+
+[node name="Body" type="MeshInstance3D" parent="Visual" unique_id=512391335]
+material_override = SubResource("StandardMaterial3D_yewv4")
+mesh = SubResource("CapsuleMesh_wocps")
+
+[node name="Eyes" type="MeshInstance3D" parent="Visual" unique_id=457739885]
+transform = Transform3D(0.5145104, 0, 0, 0, 0.2694072, 0, 0, 0, 0.6900679, 0, 0.49863815, -0.25764334)
+material_override = SubResource("StandardMaterial3D_76oj4")
+mesh = SubResource("BoxMesh_76oj4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1886511849]
+shape = SubResource("CapsuleShape3D_rp718")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=460327153]
+script = ExtResource("2_yewv4")
+Data = SubResource("Resource_dyp2m")

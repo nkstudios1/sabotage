@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dntuoyxrm2fi1"]
+
+[ext_resource type="Script" uid="uid://bxy1wc4e8e8qu" path="res://scripts/camera/CameraController.cs" id="1_klkup"]
+[ext_resource type="PackedScene" uid="uid://dmdjbhefqnwnn" path="res://scenes/characters/player.tscn" id="2_vrspl"]
+[ext_resource type="PackedScene" uid="uid://d3bjfbuaoma4q" path="res://scenes/camera/Camera.tscn" id="3_7qcb4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vrspl"]
+albedo_color = Color(0, 0.039215688, 0.14117648, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vrspl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vrspl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vrspl"]
+
+[sub_resource type="Sky" id="Sky_7qcb4"]
+sky_material = SubResource("ProceduralSkyMaterial_vrspl")
+
+[sub_resource type="Environment" id="Environment_vrspl"]
+background_mode = 2
+sky = SubResource("Sky_7qcb4")
+ambient_light_source = 3
+ambient_light_energy = 0.5
+tonemap_mode = 2
+ssao_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=1990000762]
+script = ExtResource("1_klkup")
+
+[node name="Camera" parent="." unique_id=2012212469 node_paths=PackedStringArray("FollowTarget") instance=ExtResource("3_7qcb4")]
+FollowTarget = NodePath("../Player")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1467926122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.3126001, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=29547079]
+transform = Transform3D(50, 0, 0, 0, 5, 0, 0, 0, 50, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_vrspl")
+mesh = SubResource("BoxMesh_vrspl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1641120890]
+transform = Transform3D(50, 0, 0, 0, 5, 0, 0, 0, 50, 0, 0, 0)
+shape = SubResource("BoxShape3D_vrspl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=154069169]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 10.750406, 6.5533237)
+light_color = Color(0.8943258, 0.92511433, 0.9937665, 1)
+light_angular_distance = 0.5
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1868164739]
+environment = SubResource("Environment_vrspl")
+
+[node name="Player" parent="." unique_id=846477723 node_paths=PackedStringArray("CameraRig") instance=ExtResource("2_vrspl")]
+CameraRig = NodePath("../Camera")

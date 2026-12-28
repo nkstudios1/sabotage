@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://d3bjfbuaoma4q"]
+
+[ext_resource type="Script" uid="uid://bxy1wc4e8e8qu" path="res://scripts/camera/CameraController.cs" id="1_hhblj"]
+
+[node name="CameraRig" type="Node3D" unique_id=2012212469 node_paths=PackedStringArray("SpringArm")]
+physics_interpolation_mode = 1
+script = ExtResource("1_hhblj")
+SpringArm = NodePath("SpringArm3D")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=2071434233]
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=809368432]

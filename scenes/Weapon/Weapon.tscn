@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cgiaihloy6hyg"]
+
+[ext_resource type="Script" uid="uid://c0iyo4v4f5ru1" path="res://scripts/weapons/Weapon.cs" id="1_2qvtb"]
+
+[node name="Weapon" type="Node3D" unique_id=531794208]
+script = ExtResource("1_2qvtb")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1431870140]
